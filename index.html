@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="text"], input[type="email"], input[type="date"] {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        .radio-group, .checkbox-group, .select-group {
+            margin-bottom: 15px;
+        }
+        .radio-group label, .checkbox-group label {
+            display: inline-block;
+            margin-right: 15px;
+            font-weight: normal;
+        }
+        input[type="radio"], input[type="checkbox"] {
+            margin-right: 5px;
+        }
+        select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            background-color: #00a651;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #008c44;
+        }
+        .thank-you {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .thank-you h2 {
+            color: #00a651;
+            margin-top: 0;
+        }
+        .thank-you p {
+            margin: 10px 0;
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <form id="registrationForm">
+        <div class="form-group">
+            <label>Your information:</label>
+            <div>
+                <label for="firstName">First Name:</label>
+                <input type="text" id="firstName" name="firstName" required>
+            </div>
+            <div>
+                <label for="lastName">Last Name:</label>
+                <input type="text" id="lastName" name="lastName" required>
+            </div>
+            <div>
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div>
+                <label for="dob">Date of Birth:</label>
+                <input type="date" id="dob" name="dob" required>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>How did you hear about us?</label>
+            <div class="radio-group">
+                <label><input type="radio" name="hearAbout" value="Search engine" required> Search engine</label>
+                <label><input type="radio" name="hearAbout" value="Word of mouth"> Word of mouth</label>
+                <label><input type="radio" name="hearAbout" value="Social media"> Social media</label>
+                <label><input type="radio" name="hearAbout" value="Other"> Other</label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Announcements:</label>
+            <div class="checkbox-group">
+                <label><input type="checkbox" id="announcements" name="announcements"> Yes, email announcements</label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Contact me by:</label>
+            <div class="select-group">
+                <select id="contactMethod" name="contactMethod" required>
+                    <option value="Email or postal mail" selected>Email or postal mail</option>
+                    <option value="Email only">Email only</option>
+                    <option value="Postal mail only">Postal mail only</option>
+                </select>
+            </div>
+        </div>
+
+        <button type="submit">Submit</button>
+    </form>
+
+    <div id="thankYouPage" class="thank-you hidden">
+        <h2>Thank you for your submission!</h2>
+        <p><strong>First Name:</strong> <span id="thankFirstName"></span></p>
+        <p><strong>Last Name:</strong> <span id="thankLastName"></span></p>
+        <p><strong>Email:</strong> <span id="thankEmail"></span></p>
+        <p><strong>Date of Birth:</strong> <span id="thankDob"></span></p>
+        <p><strong>Heard about us:</strong> <span id="thankHearAbout"></span></p>
+        <p><strong>Announcements:</strong> <span id="thankAnnouncements"></span></p>
+        <p><strong>Contact method:</strong> <span id="thankContactMethod"></span></p>
+    </div>
+
+    <script>
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const email = document.getElementById('email').value;
+            const dob = document.getElementById('dob').value;
+            const hearAbout = document.querySelector('input[name="hearAbout"]:checked').value;
+            const announcements = document.getElementById('announcements').checked ? 'Yes' : 'No';
+            const contactMethod = document.getElementById('contactMethod').value;
+            
+            // Populate thank you page
+            document.getElementById('thankFirstName').textContent = firstName;
+            document.getElementById('thankLastName').textContent = lastName;
+            document.getElementById('thankEmail').textContent = email;
+            document.getElementById('thankDob').textContent = dob;
+            document.getElementById('thankHearAbout').textContent = hearAbout;
+            document.getElementById('thankAnnouncements').textContent = announcements;
+            document.getElementById('thankContactMethod').textContent = contactMethod;
+            
+            // Hide form and show thank you
+            document.getElementById('registrationForm').classList.add('hidden');
+            document.getElementById('thankYouPage').classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>
